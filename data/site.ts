@@ -131,6 +131,14 @@ export const preprints: Publication[] = [
     abbr: "Preprint",
     year: 2026,
   },
+  {
+    title:
+      "A Context Plane for Drone Fleets: Adapting Cooperative Perception at Runtime",
+    authors: ["Liangkai Liu", "Bimal Thapa Magar"],
+    venue: "Under submission",
+    abbr: "Preprint",
+    year: 2026,
+  },
 ];
 
 export const publications: Publication[] = [
