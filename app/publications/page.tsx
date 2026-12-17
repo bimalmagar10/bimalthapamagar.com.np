@@ -3,7 +3,7 @@ import { preprints, profile, publications } from "@/data/site";
 import PublicationList from "@/components/PublicationList";
 
 export const metadata: Metadata = {
-  title: "publications",
+  title: "Publications",
   description: `Publications by ${profile.name}.`,
 };
 
