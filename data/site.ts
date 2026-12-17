@@ -97,7 +97,7 @@ export const news: NewsItem[] = [
   },
   {
     date: "Oct 7, 2026",
-    text: "Incoming PhD student at Texas Tech University in the SEAL Lab, starting **Spring 2027**.",
+    text: "Incoming PhD student at Texas Tech University, **Spring 2027**.",
   },
   {
     date: "Oct 5, 2026",
