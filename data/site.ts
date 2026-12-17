@@ -172,7 +172,7 @@ export const publications: Publication[] = [
       "Suan Lee",
       "Wookey Lee",
     ],
-    venue: "Asian Conference on Computer Vision (ACCV)",
+    venue: "Proceedings of the Asian Conference on Computer Vision (ACCV)",
     location: "Osaka, Japan",
     abbr: "ACCV",
     year: 2026,
