@@ -5,6 +5,7 @@ import { Metadata } from "next";
 import { ReactNode } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import MobileNav from "@/components/MobileNav";
 import { HighlightTheme } from "@/components/HighlightTheme";
 import { Toaster } from "sonner";
 import { ScrollProgress } from "@/components/scroll-progress";
@@ -53,6 +54,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <main className="flex-1 pt-[57px]">{children}</main>
             <Footer />
           </div>
+          <MobileNav />
           <Toaster position="top-center" />
           <ScrollProgress />
         </ThemeProvider>

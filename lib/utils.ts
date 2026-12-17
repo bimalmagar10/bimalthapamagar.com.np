@@ -130,3 +130,8 @@ export async function copyToClipboard(
     return false;
   }
 }
+
+/** Whether a nav link should show as current, including on its sub-pages. */
+export function isActivePath(pathname: string, href: string) {
+  return href === "/" ? pathname === "/" : pathname.startsWith(href);
+}

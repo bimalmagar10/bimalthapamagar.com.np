@@ -101,19 +101,19 @@ export default async function Home() {
     <div className="mx-auto max-w-[930px] px-[15px] pb-12 pt-12">
       {/* Intro: name, links and bio on the left; photo on the right at the same height */}
       <section className="grid gap-x-10 md:grid-cols-[minmax(0,1fr)_230px] md:grid-rows-[auto_1fr]">
-        <header className="mb-4 md:col-start-1">
-          <h1 className="text-[2.5rem] font-light leading-[1.2]">
+        <header className="mb-4 text-center md:col-start-1 md:text-left">
+          <h1 className="text-[clamp(2rem,10vw,2.5rem)] font-light leading-[1.2]">
             <span className="font-bold">{profile.firstName}</span>{" "}
             {profile.lastName}
           </h1>
           <SocialLinks
             showLabels
-            className="mt-3 [&_svg]:h-[1.05rem] [&_svg]:w-[1.05rem]"
+            className="mx-auto mt-3 justify-center max-[450px]:max-w-[300px] md:justify-start [&_svg]:h-[1.05rem] [&_svg]:w-[1.05rem]"
           />
         </header>
 
         {/* The md margins line the photo up with the letters of the first and last lines. */}
-        <div className="relative mb-4 aspect-[5/6] w-full max-w-[280px] md:col-start-2 md:row-span-2 md:row-start-1 md:mb-[6px] md:mt-[10px] md:aspect-auto md:max-w-none">
+        <div className="relative mx-auto mb-6 mt-2 aspect-[5/6] w-full max-w-[280px] md:col-start-2 md:row-span-2 md:row-start-1 md:mb-[6px] md:mt-[10px] md:aspect-auto md:max-w-none">
           <Image
             src={profile.photo}
             alt={profile.name}

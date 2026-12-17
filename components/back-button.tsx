@@ -1,21 +1,42 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import { Button } from "@/components/ui/button";
 
-export function BackButton() {
+const withoutHash = (url: string) => url.split("#")[0];
+
+/**
+ * Returns to the page the visitor came from on this site. If they opened this
+ * page directly (shared link, search result, refresh), goes to `fallback`.
+ */
+export function BackButton({ fallback = "/blogs" }: { fallback?: string }) {
   const router = useRouter();
 
+  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    // Let the browser handle "open in new tab" clicks.
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+
+    // The entry holds the URL the site was first loaded on; a different current
+    // URL means the visitor has navigated within the site.
+    const [entry] = performance.getEntriesByType("navigation");
+    if (entry && withoutHash(entry.name) !== withoutHash(location.href)) {
+      e.preventDefault();
+      router.back();
+    }
+  };
+
   return (
-    <Button
-      variant="ghost"
-      size="sm"
-      onClick={() => router.back()}
-      className="group -ml-2 gap-2 hover:gap-3 transition-all duration-300 cursor-pointer"
+    <Link
+      href={fallback}
+      onClick={handleClick}
+      className="link group inline-flex items-center gap-1.5 py-1"
     >
-      <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
-      <span>Back</span>
-    </Button>
+      <ArrowLeft
+        aria-hidden
+        className="h-[1.1rem] w-[1.1rem] transition-transform group-hover:-translate-x-1"
+      />
+      Back
+    </Link>
   );
 }

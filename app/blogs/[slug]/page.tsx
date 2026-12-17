@@ -5,6 +5,7 @@ import { formatDisplayDate, getReadingTime } from "@/lib/utils";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import rehypeSlug from "rehype-slug";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
+import { BackButton } from "@/components/back-button";
 import { getMDXComponents } from "@/components/mdxComponents";
 import { Calendar, Tag } from "lucide-react";
 import rehypeHighlight from "rehype-highlight";
@@ -80,7 +81,10 @@ export default async function SingleBlog({ params }: PageProps) {
     const tags = Array.isArray(matters.tags) ? matters.tags : [];
 
     return (
-      <div className="mx-auto max-w-[930px] px-[15px] pb-12 pt-12">
+      <div className="mx-auto max-w-[930px] px-[15px] pb-12 pt-8">
+        <div className="mb-4">
+          <BackButton />
+        </div>
         <div>
           <header className="mb-8">
             <h1 className="text-[1.75rem] font-normal leading-[1.3]">{title}</h1>
