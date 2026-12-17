@@ -9,6 +9,7 @@ interface ScrollProgressProps
   ref?: React.Ref<HTMLDivElement>;
 }
 
+/** Thin accent bar at the top of the page showing reading progress. */
 export function ScrollProgress({
   className,
   ref,
@@ -20,7 +21,7 @@ export function ScrollProgress({
     <motion.div
       ref={ref}
       className={cn(
-        "fixed inset-x-0 top-0 z-100 h-[2px] origin-left bg-gradient-to-r from-[#FFC725] via-[#E35E0B] to-[#E35E0B]",
+        "fixed inset-x-0 top-0 z-100 h-[3px] origin-left bg-[image:var(--brand-gradient)]",
         className
       )}
       style={{

@@ -32,8 +32,6 @@ const skillsLists = [
   { name: "Data Structures and Algorithms" },
 ];
 
-const fetcher = (url: string) => fetch(url).then((res) => res.json());
-
 const GridItems = [
   {
     name: "Home",
@@ -79,7 +77,6 @@ export {
   timeFormatter,
   dateFormatter,
   skillsLists,
-  fetcher,
   GridItems,
   getFileNamesWithoutMDXExtension,
   getSnippetsFromCategory,

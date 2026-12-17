@@ -41,27 +41,27 @@ export function getMDXComponents(): MDXComponents {
       </h4>
     ),
     p: ({ children }) => (
-      <p className="text-[15px] text-muted-foreground leading-[1.8] mb-4">
+      <p className="text-[1rem] text-foreground leading-[1.7] mb-4">
         {children}
       </p>
     ),
     ul: ({ children }) => (
-      <ul className="list-disc list-inside mb-4 space-y-1 text-[15px] text-muted-foreground leading-[1.8]">
+      <ul className="list-disc list-inside mb-4 space-y-1 text-[1rem] text-foreground leading-[1.7]">
         {children}
       </ul>
     ),
     ol: ({ children }) => (
-      <ol className="list-decimal list-inside mb-4 space-y-1 text-[15px] text-muted-foreground leading-[1.8]">
+      <ol className="list-decimal list-inside mb-4 space-y-1 text-[1rem] text-foreground leading-[1.7]">
         {children}
       </ol>
     ),
     li: ({ children }) => (
-      <li className="text-[15px] text-muted-foreground leading-[1.8]">
+      <li className="text-[1rem] text-foreground leading-[1.7]">
         {children}
       </li>
     ),
     blockquote: ({ children }) => (
-      <blockquote className="border-l-4 border-blue-500 dark:border-blue-400 pl-4 italic my-4 text-[15px] text-muted-foreground leading-[1.8] bg-blue-50 dark:bg-blue-950/30 py-2 rounded-r">
+      <blockquote className="border-l-4 border-[var(--brand-text)] pl-4 italic my-4 text-[1rem] text-foreground leading-[1.7] bg-transparent py-2 rounded-r">
         {children}
       </blockquote>
     ),
@@ -84,7 +84,7 @@ export function getMDXComponents(): MDXComponents {
     a: ({ href, children }) => (
       <a
         href={href}
-        className="text-primary hover:text-primary/80 underline underline-offset-4"
+        className="link"
         target={href?.startsWith("http") ? "_blank" : undefined}
         rel={href?.startsWith("http") ? "noopener noreferrer" : undefined}
       >
@@ -95,7 +95,7 @@ export function getMDXComponents(): MDXComponents {
       <strong className="font-semibold text-foreground">{children}</strong>
     ),
     em: ({ children }) => (
-      <em className="italic text-muted-foreground">{children}</em>
+      <em className="italic">{children}</em>
     ),
     hr: () => <hr className="my-8 border-t border-border" />,
     table: ({ children }) => (
@@ -152,17 +152,17 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
       </h4>
     ),
     p: ({ children }) => (
-      <p className="text-[15px] text-muted-foreground leading-[1.8] mb-4">
+      <p className="text-[1rem] text-foreground leading-[1.7] mb-4">
         {children}
       </p>
     ),
     ul: ({ children }) => (
-      <ul className="list-disc list-inside space-y-2 mb-4 text-[15px] text-muted-foreground leading-[1.8] pl-4">
+      <ul className="list-disc list-inside space-y-2 mb-4 text-[1rem] text-foreground leading-[1.7] pl-4">
         {children}
       </ul>
     ),
     ol: ({ children }) => (
-      <ol className="list-decimal list-inside space-y-2 mb-4 text-[15px] text-muted-foreground leading-[1.8] pl-4">
+      <ol className="list-decimal list-inside space-y-2 mb-4 text-[1rem] text-foreground leading-[1.7] pl-4">
         {children}
       </ol>
     ),
@@ -192,7 +192,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
       );
     },
     blockquote: ({ children }) => (
-      <blockquote className="border-l-4 border-blue-500 dark:border-blue-400 pl-4 italic text-[15px] text-muted-foreground leading-[1.8] mb-4 bg-blue-50 dark:bg-blue-950/30 py-2 rounded-r">
+      <blockquote className="border-l-4 border-[var(--brand-text)] pl-4 italic text-[1rem] text-foreground leading-[1.7] mb-4 bg-transparent py-2 rounded-r">
         {children}
       </blockquote>
     ),
@@ -220,7 +220,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
       </th>
     ),
     td: ({ children }) => (
-      <td className="border border-gray-300 dark:border-gray-700 px-4 py-2 text-[15px] text-muted-foreground leading-[1.8]">
+      <td className="border border-gray-300 dark:border-gray-700 px-4 py-2 text-[1rem] text-foreground leading-[1.7]">
         {children}
       </td>
     ),
@@ -238,7 +238,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
       <strong className="font-semibold text-foreground">{children}</strong>
     ),
     em: ({ children }) => (
-      <em className="italic text-muted-foreground">{children}</em>
+      <em className="italic">{children}</em>
     ),
     hr: () => <hr className="my-8 border-gray-200 dark:border-gray-800" />,
     // Task list styling

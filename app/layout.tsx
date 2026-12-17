@@ -1,21 +1,22 @@
 import { ThemeProvider } from "@/components/theme-provider";
-import { JetBrains_Mono } from "next/font/google";
-import localFont from "next/font/local";
+import { JetBrains_Mono, Roboto } from "next/font/google";
 import "./globals.css";
 import { Metadata } from "next";
 import { ReactNode } from "react";
 import Header from "@/components/Header";
-import MobileNav from "@/components/MobileNav";
 import Footer from "@/components/Footer";
 import { HighlightTheme } from "@/components/HighlightTheme";
 import { Toaster } from "sonner";
 import { ScrollProgress } from "@/components/scroll-progress";
-import GlobalNowPlaying from "@/components/global-now-playing";
+import { profile } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Bimal Thapa Magar",
-  description:
-    "ML engineer & software developer. I build efficient LLMs and scalable web applications.",
+  metadataBase: new URL(profile.siteUrl),
+  title: {
+    default: profile.name,
+    template: `%s | ${profile.name}`,
+  },
+  description: profile.tagline,
 };
 
 const jetbrainsMono = JetBrains_Mono({
@@ -25,38 +26,19 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains",
 });
 
-const satoshi = localFont({
-  src: [
-    {
-      path: "../fonts/Satoshi-Black.woff2",
-      weight: "900",
-      style: "normal",
-    },
-    {
-      path: "../fonts/Satoshi-Bold.woff2",
-      weight: "700",
-      style: "normal",
-    },
-    {
-      path: "../fonts/Satoshi-Light.woff2",
-      weight: "300",
-      style: "normal",
-    },
-    {
-      path: "../fonts/Satoshi-Medium.woff2",
-      weight: "400",
-      style: "normal",
-    },
-  ],
+const roboto = Roboto({
+  weight: ["300", "400", "500", "700"],
+  style: ["normal", "italic"],
+  subsets: ["latin"],
   display: "swap",
-  variable: "--font-satoshi",
+  variable: "--font-roboto",
 });
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${jetbrainsMono.variable} ${satoshi.variable} antialiased`}
+        className={`${jetbrainsMono.variable} ${roboto.variable} antialiased`}
         suppressHydrationWarning
       >
         <ThemeProvider
@@ -68,11 +50,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <HighlightTheme />
           <div className="min-h-screen bg-background text-foreground flex flex-col">
             <Header />
-            <main className="flex-1">{children}</main>
-            <GlobalNowPlaying />
+            <main className="flex-1 pt-[57px]">{children}</main>
             <Footer />
           </div>
-          <MobileNav />
           <Toaster position="top-center" />
           <ScrollProgress />
         </ThemeProvider>

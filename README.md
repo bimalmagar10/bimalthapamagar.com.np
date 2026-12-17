@@ -13,7 +13,6 @@ This is my personal modern, performant personal portfolio built with Next.js 15 
 - **🌗 Dark Mode** - Seamless theme switching with next-themes
 - **💻 Syntax Highlighting** - Beautiful code blocks with highlight.js and rehype-highlight
 - **📋 Copy to Clipboard** - One-click code copying with toast notifications
-- **🎵 Last.fm Integration** - Display currently playing and top tracks from scrobbled listening history
 - **📱 Fully Responsive** - Mobile-first design with smooth animations
 - **⚡ Turbopack** - Lightning-fast development with Next.js Turbopack
 - **🔍 SEO Optimized** - Dynamic metadata generation for all pages
@@ -47,9 +46,8 @@ This is my personal modern, performant personal portfolio built with Next.js 15 
 - **[remark-gfm](https://github.com/remarkjs/remark-gfm)** - GitHub Flavored Markdown
 - **[reading-time](https://github.com/ngryman/reading-time)** - Calculate reading time
 
-### Data Fetching & State
+### State
 
-- **[SWR](https://swr.vercel.app/)** - React Hooks for data fetching with built-in caching, revalidation, and infinite loading support
 - **[next-themes](https://github.com/pacocoursey/next-themes)** - Theme management
 
 ### Utilities
@@ -81,19 +79,7 @@ This is my personal modern, performant personal portfolio built with Next.js 15 
    npm install
    ```
 
-3. **Set up environment variables**
-
-   Create a `.env.local` file in the root directory:
-
-   ```env
-   # Last.fm top tracks and currently-playing widget
-   LASTFM_USERNAME=your_lastfm_username
-   LASTFM_API_KEY=your_lastfm_api_key
-   # Optional: 7day, 1month, 3month, 6month, 12month, or overall
-   LASTFM_TOP_TRACKS_PERIOD=6month
-   ```
-
-4. **Run the development server**
+3. **Run the development server**
 
    ```bash
    npm run dev
@@ -117,7 +103,6 @@ This is my personal modern, performant personal portfolio built with Next.js 15 
 ```
 bimalthapamagar.com.np/
 ├── app/                      # Next.js App Router
-│   ├── api/                  # API routes (Last.fm integration)
 │   ├── blogs/                # Blog pages
 │   ├── snippets/             # Code snippets pages
 │   ├── about-me/             # About page
@@ -131,7 +116,6 @@ bimalthapamagar.com.np/
 ├── snippets/                 # Code snippet MDX files
 ├── lib/                      # Utility functions
 │   ├── mdxApi.ts             # MDX processing utilities
-│   ├── lastfm.ts             # Last.fm API integration
 │   └── utils.ts              # Helper functions
 ├── styles/                   # Global styles
 ├── public/                   # Static assets
@@ -196,8 +180,7 @@ This project is optimized for deployment on [Vercel](https://vercel.com):
 
 1. Push your code to GitHub
 2. Import the project in Vercel
-3. Add environment variables in Vercel dashboard
-4. Deploy!
+3. Deploy!
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/bimalmagar10/bimalthapamagar.com.np)
 

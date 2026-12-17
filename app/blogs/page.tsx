@@ -6,13 +6,13 @@ import path from "path";
 import matter from "gray-matter";
 
 export const metadata: Metadata = {
-  title: "Blogs",
+  title: "Blog",
   description:
-    "Welcome to Bimal Thapa Magar's Blog. These are the blogs you must read and know.",
+    "Notes on machine learning, software and life by Bimal Thapa Magar.",
   openGraph: {
-    title: "Bimal Thapa Magar's Blog",
+    title: "Blog | Bimal Thapa Magar",
     description:
-      "I have written these blogs and that they will help you to learn something new",
+      "Notes on machine learning, software and life by Bimal Thapa Magar.",
   },
 };
 

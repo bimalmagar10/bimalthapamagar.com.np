@@ -1,20 +1,19 @@
-"use client";
 import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <div className="flex flex-col gap-4 justify-center items-center py-24">
-      <h1 className="font-[family-name:var(--font-saira_stencil_one)] uppercase text-7xl text-foreground">
-        404
+    <div className="mx-auto max-w-[930px] px-[15px] py-24">
+      <h1 className="text-[40px] font-light tracking-[-0.03em]">
+        <span className="font-bold">404</span> Page not found
       </h1>
-      <h2 className="font-[family-name:var(--font-saira_stencil_one)] uppercase text-6xl text-foreground">
-        Page Not Found
-      </h2>
+      <p className="mt-3 text-[15px] text-muted-foreground">
+        The page you are looking for does not exist or has moved.
+      </p>
       <Link
         href="/"
-        className="text-blue-500 dark:text-blue-300 hover:underline mt-16"
+        className="mt-6 inline-block text-[15px] link"
       >
-        Back to Home
+        ← Back to home
       </Link>
     </div>
   );

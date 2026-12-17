@@ -67,6 +67,10 @@ export async function getBlogBySlugRaw(slug: string): Promise<BlogContentRaw> {
   );
   const { data, content: matterContent } = matter(source);
 
+  if (data.published === false) {
+    throw new Error(`Blog post "${slug}" is not published`);
+  }
+
   return {
     source: matterContent, // Raw MDX content for MDXRemote
     matters: {
@@ -116,8 +120,10 @@ export async function getAllBlogsData(): Promise<BlogPost[]> {
         return {
           slug,
           ...matterResults.data,
-        } as BlogPost;
-      });
+        } as BlogPost & { published?: boolean };
+      })
+      // `published: false` in a post's front matter keeps the file but hides it.
+      .filter((blog) => blog.published !== false) as BlogPost[];
 
     // Sort by date
     return allBlogsData.sort((a, b) => {
